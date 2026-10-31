@@ -43,6 +43,7 @@
 #include <sjf/dsp/sjf_ModulatorLFO.h>
 #include <sjf/dsp/sjf_ModulatorEnvelopeFollower.h>
 
+#include <sjf/processors/sjf_FrequencyShifter.h>
 namespace sjf::plugin_processor_config
 {
     using namespace sjf::helpers::bypass_wrapper_config;
@@ -89,11 +90,14 @@ namespace sjf::plugin_processor_config
         using Redux = sjf::helpers::BypassWrapper < sjf::dsp::Redux, Bypass, Mix>;
         using Spread = sjf::helpers::BypassWrapper < sjf::dsp::StereoSpread, Bypass, Mix>;
         using Tremolo = sjf::helpers::BypassWrapper < sjf::dsp::BasicTremolo, Bypass, Mix>;
+        using AM = sjf::helpers::BypassWrapper < sjf::dsp::AmpMod, Bypass, Mix>;
+        using RM = sjf::helpers::BypassWrapper < sjf::dsp::RingMod, Bypass, Mix>;
         using SpectralProc = sjf::helpers::BypassWrapper < sjf::dsp::SpectralProcessor<>, Bypass, Mix>;
         using Gate = sjf::helpers::BypassWrapper < sjf::dsp::Gate, Bypass, Mix>;
         using Ladder = sjf::helpers::BypassWrapper < sjf::dsp::LadderFilter, Bypass, Mix>;
+        using Shift = sjf::helpers::BypassWrapper < sjf::dsp::FrequencyShifter, Bypass, Mix>;
 
-        using Sequence = sjf::helpers::DynamicProcessorSequence<Sat, Del, Rev, Comp, Fil, Fil, Ladder, Chorus, Flanger, Phaser, Exciter, Utility, Redux, Spread, Tremolo, SpectralProc, Gate>;
+        using Sequence = sjf::helpers::DynamicProcessorSequence<Sat, Del, Rev, Comp, Fil, Fil, Ladder, Chorus, Flanger, Phaser, Exciter, Utility, Redux, Spread, Tremolo, AM, RM, SpectralProc, Gate, Shift>;
 
         using Gain = sjf::helpers::Gain<>;
 
@@ -148,8 +152,11 @@ namespace sjf::plugin_processor_config
                                                                         SFC{"Redux", "Redux"},
                                                                         SFC{"Spread", "Spread"},
                                                                         SFC{"Trem", "Tremolo"},
+                                                                        SFC{"AM", "Amplitude Modulator"},
+                                                                        SFC{"RM", "Ring Modulator"},
                                                                         SFC{"Spect", "Spectral Processor"},
                                                                         SFC{"Gate", "Gate"},
+                                                                        SFC{"Shift", "Frequency Shifter"},
                                                                     },
                                                                     SFC{"Limiter", "Limiter"},
                                                                     SFC{"OutGain", "Output Gain"}
