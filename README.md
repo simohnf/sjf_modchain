@@ -9,7 +9,8 @@
 
 # sjf_modchain
 
-*sjf_modchain* is a flexible semi-modular multi-effects engine. Featuring a comprehensive suite of effect modules driven by an array of freely assignable modulators.
+*sjf_modchain* is a flexible semi-modular multi-effects engine. Featuring a suite of effect modules driven by freely assignable modulators.
+
 
 ### Features
 - Flexible Modulation Matrix: 6 multi-waveform LFOs and 2 dynamic Envelope Followers designed to be routed to any effect parameter across the plugin.
