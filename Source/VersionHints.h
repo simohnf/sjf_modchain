@@ -16,6 +16,21 @@ namespace sjf::version_hints
     // The master map of known parameter IDs to their Version Hints
     // You can delete everything inside this map to regenerate the entire list
     inline static std::unordered_map<std::string, int> hints = {
+        {"FXChainShiftSpread", 4},
+        {"FXChainShiftMix", 3},
+        {"FXChainShiftBypass", 3},
+        {"FXChainShiftMode", 3},
+        {"FXChainShiftShift", 3},
+        {"FXChainRMMix", 2},
+        {"FXChainRMBypass", 2},
+        {"FXChainRMPhaseOffset", 2},
+        {"FXChainRMDepth", 2},
+        {"FXChainRMFreq", 2},
+        {"FXChainAMMix", 2},
+        {"FXChainAMBypass", 2},
+        {"FXChainAMPhaseOffset", 2},
+        {"FXChainAMDepth", 2},
+        {"FXChainAMFreq", 2},
         {"FXBypass", 1},
         {"FXOutGainGain", 1},
         {"FXLimiterBypass", 1},
