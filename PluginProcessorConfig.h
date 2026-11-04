@@ -11,8 +11,6 @@
 //
 #pragma once
 
-#include <sjf/widgets/sjf_GenericEditor.h>
-
 #include <sjf/helpers/Utility/sjf_GainWrapper.h>
 #include <sjf/helpers/sjf_OversamplingWrapper.h>
 #include <sjf/processors/Reverbs/sjf_ReverbPlayground.h>
@@ -24,13 +22,11 @@
 #include <sjf/processors/sjf_StereoSpread.h>
 #include <sjf/processors/sjf_Tremolo.h>
 #include <sjf/processors/sjf_Utility.h>
-
 #include <sjf/helpers/sjf_BypassWrapper.h>
 #include <sjf/helpers/sjf_ChunkedWrapper.h>
 #include <sjf/helpers/sjf_DynamicProcessorSequence.h>
 #include <sjf/helpers/sjf_Gain.h>
 #include <sjf/helpers/sjf_ParameterFactory.h>
-#include <sjf/helpers/sjf_PresetManager.h>
 #include <sjf/helpers/sjf_ProcessorSequence.h>
 #include <sjf/processors/sjf_Filter_juce.h>
 #include <sjf/processors/sjf_Limiter_juce.h>
@@ -38,11 +34,9 @@
 #include <sjf/processors/sjf_Gate_juce.h>
 #include <sjf/processors/sjf_Phaser.h>
 #include <sjf/processors/sjf_Ladder_juce.h>
-
 #include <sjf/widgets/sjf_ModulationManager.h>
 #include <sjf/dsp/sjf_ModulatorLFO.h>
 #include <sjf/dsp/sjf_ModulatorEnvelopeFollower.h>
-
 #include <sjf/processors/sjf_FrequencyShifter.h>
 namespace sjf::plugin_processor_config
 {
