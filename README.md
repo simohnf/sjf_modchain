@@ -54,9 +54,18 @@
                                              |  • Stereo     |
                                              |      Spreader |
                                              |  • Tremolo    |
+                                             |  • Amplitude  |
+                                             |     Modulator |
+                                             |  • Ring       |
+                                             |     Modulator |
                                              |  • Spectral   |
-                                             |      Processor|
+                                             |     Processor |
                                              |  • Noise Gate |
+                                             |  • Frequency  |
+                                             |      Shifter  |
+                                             |  • Granular   |
+                                             |      Delay    |
+                                             |  • Stretch    |
                                              +---------------+
                                                      |
                                              +---------------+
