@@ -38,6 +38,9 @@
 #include <sjf/dsp/sjf_ModulatorLFO.h>
 #include <sjf/dsp/sjf_ModulatorEnvelopeFollower.h>
 #include <sjf/processors/sjf_FrequencyShifter.h>
+#include <sjf/processors/Granulation/sjf_GranularDelay.h>
+#include <sjf/processors/Granulation/sjf_Stretch.h>
+
 namespace sjf::plugin_processor_config
 {
     using namespace sjf::helpers::bypass_wrapper_config;
@@ -90,8 +93,10 @@ namespace sjf::plugin_processor_config
         using Gate = sjf::helpers::BypassWrapper < sjf::dsp::Gate, Bypass, Mix>;
         using Ladder = sjf::helpers::BypassWrapper < sjf::dsp::LadderFilter, Bypass, Mix>;
         using Shift = sjf::helpers::BypassWrapper < sjf::dsp::FrequencyShifter, Bypass, Mix>;
+        using GDel = sjf::helpers::BypassWrapper < sjf::dsp::GranularDelay, Bypass, Mix>;
+        using Stretch = sjf::helpers::BypassWrapper < sjf::dsp::Stretch, Bypass, Mix>;
 
-        using Sequence = sjf::helpers::DynamicProcessorSequence<Sat, Del, Rev, Comp, Fil, Fil, Ladder, Chorus, Flanger, Phaser, Exciter, Utility, Redux, Spread, Tremolo, AM, RM, SpectralProc, Gate, Shift>;
+        using Sequence = sjf::helpers::DynamicProcessorSequence<Sat, Del, Rev, Comp, Fil, Fil, Ladder, Chorus, Flanger, Phaser, Exciter, Utility, Redux, Spread, Tremolo, AM, RM, SpectralProc, Gate, Shift, GDel, Stretch>;
 
         using Gain = sjf::helpers::Gain<>;
 
@@ -151,6 +156,8 @@ namespace sjf::plugin_processor_config
                                                                         SFC{"Spect", "Spectral Processor"},
                                                                         SFC{"Gate", "Gate"},
                                                                         SFC{"Shift", "Frequency Shifter"},
+                                                                        SFC{"GDel", "Granular Delay"},
+                                                                        SFC{"Stretch", "Stretch"},
                                                                     },
                                                                     SFC{"Limiter", "Limiter"},
                                                                     SFC{"OutGain", "Output Gain"}
