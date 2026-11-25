@@ -74,36 +74,36 @@ namespace sjf::plugin_processor_config
                                         dsp::delay_config::PingPong,
                                         dsp::delay_config::Link>;
 
-        using Sat = sjf::helpers::BypassWrapper <Waveshaper,Bypass,Mix>;
-        using Del = sjf::helpers::BypassWrapper <Delay,Bypass,Mix>;
-        using Rev = sjf::helpers::BypassWrapper <sjf::dsp::Reverb,Bypass,Mix>;
-        using Fil = sjf::helpers::BypassWrapper <sjf::dsp::SVF<>,Bypass,Mix>;
-        using Comp = sjf::helpers::BypassWrapper <sjf::dsp::Compressor,Bypass, Mix>;
-        using Chorus = sjf::helpers::BypassWrapper <sjf::dsp::modulation_effects::Chorus,Bypass, Mix, DefaultMixLevel<50.0f>>;
-        using Flanger = sjf::helpers::BypassWrapper <sjf::dsp::modulation_effects::Flanger,Bypass, Mix, DefaultMixLevel<50.0f>>;
-        using Phaser = sjf::helpers::BypassWrapper <sjf::dsp::modulation_effects::BasicPhaser,Bypass, Mix, DefaultMixLevel<50.0f>>;
-        using Exciter = sjf::helpers::BypassWrapper <sjf::helpers::GainWrapper<sjf::dsp::Exciter, true, false>,Bypass, Mix>;
-        using Utility = sjf::helpers::BypassWrapper < sjf::dsp::LiveUtility, Bypass, Mix>;
-        using Redux = sjf::helpers::BypassWrapper < sjf::dsp::Redux, Bypass, Mix>;
-        using Spread = sjf::helpers::BypassWrapper < sjf::dsp::StereoSpread, Bypass, Mix>;
-        using Tremolo = sjf::helpers::BypassWrapper < sjf::dsp::BasicTremolo, Bypass, Mix>;
-        using AM = sjf::helpers::BypassWrapper < sjf::dsp::AmpMod, Bypass, Mix>;
-        using RM = sjf::helpers::BypassWrapper < sjf::dsp::RingMod, Bypass, Mix>;
-        using SpectralProc = sjf::helpers::BypassWrapper < sjf::dsp::SpectralProcessor<>, Bypass, Mix>;
-        using Gate = sjf::helpers::BypassWrapper < sjf::dsp::Gate, Bypass, Mix>;
-        using Ladder = sjf::helpers::BypassWrapper < sjf::dsp::LadderFilter, Bypass, Mix>;
-        using Shift = sjf::helpers::BypassWrapper < sjf::dsp::FrequencyShifter, Bypass, Mix>;
-        using GDel = sjf::helpers::BypassWrapper < sjf::dsp::GranularDelay, Bypass, Mix>;
-        using Stretch = sjf::helpers::BypassWrapper < sjf::dsp::Stretch, Bypass, Mix>;
+        using Sat = sjf::helpers::BypassWrapper <Waveshaper, Bypass, Mix>;
+        using Del = sjf::helpers::BypassWrapper <Delay, Bypass, Mix>;
+        using Rev = sjf::helpers::BypassWrapper <sjf::dsp::Reverb, Bypass, Mix, DefaultMixLevel<10.0f>>;
+        using Fil = sjf::helpers::BypassWrapper <sjf::dsp::SVF<>, Bypass, Mix>;
+        using Comp = sjf::helpers::BypassWrapper <sjf::dsp::Compressor, Bypass, Mix>;
+        using Chorus = sjf::helpers::BypassWrapper <sjf::dsp::modulation_effects::Chorus, Bypass, Mix, DefaultMixLevel<50.0f>>;
+        using Flanger = sjf::helpers::BypassWrapper <sjf::dsp::modulation_effects::Flanger, Bypass, Mix, DefaultMixLevel<50.0f>>;
+        using Phaser = sjf::helpers::BypassWrapper <sjf::dsp::modulation_effects::BasicPhaser, Bypass, Mix, DefaultMixLevel<50.0f>>;
+        using Exciter = sjf::helpers::BypassWrapper <sjf::helpers::GainWrapper<sjf::dsp::Exciter, true, false>, Bypass, Mix>;
+        using Utility = sjf::helpers::BypassWrapper <sjf::dsp::LiveUtility, Bypass, Mix>;
+        using Redux = sjf::helpers::BypassWrapper <sjf::dsp::Redux, Bypass, Mix>;
+        using Spread = sjf::helpers::BypassWrapper <sjf::dsp::StereoSpread, Bypass, Mix>;
+        using Tremolo = sjf::helpers::BypassWrapper <sjf::dsp::BasicTremolo, Bypass, Mix>;
+        using AM = sjf::helpers::BypassWrapper <sjf::dsp::AmpMod, Bypass, Mix>;
+        using RM = sjf::helpers::BypassWrapper <sjf::dsp::RingMod, Bypass, Mix>;
+        using SpectralProc = sjf::helpers::BypassWrapper <sjf::dsp::SpectralProcessor<>, Bypass, Mix>;
+        using Gate = sjf::helpers::BypassWrapper <sjf::dsp::Gate, Bypass, Mix>;
+        using Ladder = sjf::helpers::BypassWrapper <sjf::dsp::LadderFilter, Bypass, Mix>;
+        using Shift = sjf::helpers::BypassWrapper <sjf::dsp::FrequencyShifter, Bypass, Mix>;
+        using GDel = sjf::helpers::BypassWrapper <sjf::dsp::GranularDelay, Bypass, Mix>;
+        using Stretch = sjf::helpers::BypassWrapper <sjf::dsp::Stretch, Bypass, Mix>;
 
         using Sequence = sjf::helpers::DynamicProcessorSequence<Sat, Del, Rev, Comp, Fil, Fil, Ladder, Chorus, Flanger, Phaser, Exciter, Utility, Redux, Spread, Tremolo, AM, RM, SpectralProc, Gate, Shift, GDel, Stretch>;
 
         using Gain = sjf::helpers::Gain<>;
 
 
-        using Seq = sjf::helpers::OversamplingWrapper<sjf::helpers::BypassWrapper <Sequence,Bypass,Mix>>;
+        using Seq = sjf::helpers::OversamplingWrapper<sjf::helpers::BypassWrapper <Sequence, Bypass, Mix>>;
 
-        using Limit = sjf::helpers::BypassWrapper <sjf::dsp::Limiter,Bypass>;
+        using Limit = sjf::helpers::BypassWrapper <sjf::dsp::Limiter, Bypass>;
 
 
         using ModLFO = sjf::dsp::modulation::BasicLFO;
