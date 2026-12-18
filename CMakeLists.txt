@@ -48,6 +48,8 @@ set(PLUGIN_MANUFACTURER_CODE "SjfA")
 # --- Set Plugin Metadata (Updated by Python script) ---
 set(PLUGIN_CODE "Modc")
 set(PLUGIN_NAME "sjf_modchain")
+# TRUE builds a synth: sets the JUCE synth and MIDI input flags, and adds the sjf_synth module
+set(PLUGIN_IS_SYNTH FALSE)
 
 # 2. ACTIVATE C++20 HERE (Before adding any subdirectories or targets)
 set(CMAKE_CXX_STANDARD 20)
@@ -73,8 +75,8 @@ juce_add_plugin(${PROJECT_NAME}
          ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Resources/mc_logo.png"                              # ICON_* arguments specify a path to an image file to use as an icon for the Standalone
          ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Resources/mc_logo.png"
         COMPANY_NAME sjf_plugins                          # Specify the name of the plugin's author
-        # IS_SYNTH TRUE/FALSE                       # Is this a synth or an effect?
-        # NEEDS_MIDI_INPUT TRUE/FALSE               # Does the plugin need midi input?
+        IS_SYNTH ${PLUGIN_IS_SYNTH}                 # Is this a synth or an effect? Set at the top of this file
+        NEEDS_MIDI_INPUT ${PLUGIN_IS_SYNTH}         # Does the plugin need midi input?
         # NEEDS_MIDI_OUTPUT TRUE/FALSE              # Does the plugin need midi output?
         # IS_MIDI_EFFECT TRUE/FALSE                 # Is this plugin a MIDI effect?
         # EDITOR_WANTS_KEYBOARD_FOCUS TRUE/FALSE    # Does the editor need keyboard focus?
@@ -157,6 +159,10 @@ set(MODULES
         sjf_gui
         sjf_modulation
 )
+
+if(PLUGIN_IS_SYNTH)
+    list(APPEND MODULES sjf_synth)
+endif()
 
 set(FLAGS
         juce::juce_recommended_config_flags

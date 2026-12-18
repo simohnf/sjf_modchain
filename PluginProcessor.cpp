@@ -118,7 +118,6 @@ void AudioPluginAudioProcessor::changeProgramName (int index, const juce::String
 //==============================================================================
 void AudioPluginAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
-
     const auto numChannels = juce::jmax(getTotalNumInputChannels(), getTotalNumOutputChannels());
     processSpec = juce::dsp::ProcessSpec{sampleRate, static_cast<uint32>(samplesPerBlock), static_cast<juce::uint32>(numChannels)};
     callPrepare();
@@ -166,6 +165,8 @@ void AudioPluginAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
         }
     }
 
+    sjf::optional_calls::pushMidiBuffer(processor, midiMessages);
+
     juce::dsp::AudioBlock<float> block(buffer);
     juce::dsp::ProcessContextReplacing<float> context(block);
     processor.process(context);
@@ -197,7 +198,7 @@ bool AudioPluginAudioProcessor::hasEditor() const
 
 juce::AudioProcessorEditor* AudioPluginAudioProcessor::createEditor()
 {
-    return sjf::plugin_processor_config::Config::getEditor(params, *this, *groupMetaData, &undoManager, processor.getProcessor().getProcessor().get<0>());
+    return sjf::plugin_processor_config::Config::getEditor(params, *this, *groupMetaData, &undoManager, processor);
 }
 
 //==============================================================================
@@ -284,7 +285,6 @@ void AudioPluginAudioProcessor::callPrepare()
     processor.prepare(processSpec);
     lastLatency = processor.getLatencySamples();
     setLatencySamples(lastLatency);
-
 }
 
 AudioProcessorParameter * AudioPluginAudioProcessor::getBypassParameter() const
